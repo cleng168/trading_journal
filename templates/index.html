@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101722">
+  <title>Trade Journal</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div><div class="eyebrow">PERSONAL JOURNAL</div><h1>Trade Journal</h1><p id="welcome">Track your trading activity</p></div>
+    <div class="avatar">TJ</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-page="calendar">Calendar</button>
+    <button class="tab" data-page="trades">Trades <span id="trade-count-badge">0</span></button>
+    <button class="tab" data-page="statistics">Statistics</button>
+  </nav>
+
+  <main>
+    <section id="page-calendar" class="page active">
+      <div class="section-heading">
+        <div><div class="eyebrow">MONTHLY OVERVIEW</div><h2 id="month-title">December 2026</h2></div>
+        <div class="month-controls"><button id="prev-month" aria-label="Previous month">‹</button><button id="next-month" aria-label="Next month">›</button></div>
+      </div>
+      <div class="summary-strip">
+        <div><span>Trading days</span><strong id="calendar-days">0</strong></div>
+        <div class="summary-right"><span>Net P&L</span><strong id="calendar-pnl" class="positive">$0.00</strong></div>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+      <div class="legend"><span><i class="dot green"></i> Profit</span><span><i class="dot red"></i> Loss</span><span><i class="dot gray"></i> No trades</span></div>
+      <button class="primary-btn full" id="add-trade-calendar">＋ Add trade</button>
+    </section>
+
+    <section id="page-trades" class="page">
+      <div class="section-heading"><div><div class="eyebrow">YOUR RECORDS</div><h2>Trade history</h2></div><button class="primary-btn compact" id="add-trade-list">＋ Add</button></div>
+      <div class="filter-row"><input type="month" id="trade-month-filter"><button class="ghost-btn" id="clear-filter">All dates</button></div>
+      <div id="trade-list" class="trade-list"></div>
+    </section>
+
+    <section id="page-statistics" class="page">
+      <div class="section-heading"><div><div class="eyebrow">PERFORMANCE</div><h2>Statistics</h2></div></div>
+      <div class="filter-row"><input type="month" id="stats-month-filter"><button class="ghost-btn" id="stats-all">All dates</button></div>
+      <div class="stat-grid">
+        <div class="stat-card featured"><span>Net P&L</span><strong id="stat-pnl">$0.00</strong></div>
+        <div class="stat-card"><span>Win rate</span><strong id="stat-winrate">0%</strong></div>
+        <div class="stat-card"><span>Total trades</span><strong id="stat-trades">0</strong></div>
+        <div class="stat-card"><span>Trading days</span><strong id="stat-days">0</strong></div>
+        <div class="stat-card"><span>Gross profit</span><strong id="stat-gross-profit" class="positive">$0.00</strong></div>
+        <div class="stat-card"><span>Gross loss</span><strong id="stat-gross-loss" class="negative">$0.00</strong></div>
+        <div class="stat-card"><span>Profit factor</span><strong id="stat-factor">—</strong></div>
+        <div class="stat-card"><span>Average / trade</span><strong id="stat-average">$0.00</strong></div>
+      </div>
+      <p class="disclaimer">Statistics are calculated from the trade results you enter. They are records, not predictions or trading advice.</p>
+    </section>
+  </main>
+  <footer>TRADE JOURNAL <span>•</span> PRIVATE TRACKING</footer>
+</div>
+
+<div class="modal-backdrop" id="trade-modal" hidden>
+  <div class="modal">
+    <div class="modal-head"><div><div class="eyebrow">TRADE DETAILS</div><h2 id="modal-title">Add trade</h2></div><button class="close-btn" id="close-modal">×</button></div>
+    <form id="trade-form">
+      <input type="hidden" id="trade-id">
+      <div class="form-grid">
+        <label class="wide">Date<input id="trade-date" type="date" required></label>
+        <label>Symbol<input id="symbol" value="XAUUSD" maxlength="20" required></label>
+        <label>Direction<select id="direction"><option>Buy</option><option>Sell</option></select></label>
+        <label>Entry price<input id="entry" type="number" step="any" placeholder="0.00"></label>
+        <label>Exit price<input id="exit" type="number" step="any" placeholder="0.00"></label>
+        <label>Lot size<input id="lot" type="number" min="0" step="any" placeholder="0.01"></label>
+        <label>Stop loss<input id="sl" type="number" step="any" placeholder="Optional"></label>
+        <label>Take profit<input id="tp" type="number" step="any" placeholder="Optional"></label>
+        <label>Net P&L ($)<input id="pnl" type="number" step="any" required placeholder="e.g. 25 or -10"></label>
+        <label>Status<select id="status"><option>Closed</option><option>Open</option></select></label>
+        <label class="wide">Notes<textarea id="notes" rows="3" maxlength="1000" placeholder="Trading notes, setup, lessons learned..."></textarea></label>
+      </div>
+      <p class="form-error" id="form-error"></p>
+      <div class="modal-actions"><button type="button" class="ghost-btn" id="cancel-modal">Cancel</button><button class="primary-btn" type="submit" id="save-trade">Save trade</button></div>
+    </form>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
